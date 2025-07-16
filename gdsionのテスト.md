@@ -2,10 +2,10 @@ SiONというMMLパーサ＆ソフトシンセ(chiptune, FM音源とか)をgodot
 
 https://github.com/YuriSizov/gdsion
 
-MMLの文法はこちら
+# MMLの文法はこちら
 https://keim.github.io/SiON/mmlref/sion_mml_reference.html
 
-MMLサンプル
+# MMLサンプル
 ```
 // Final Fantasy opening
 t76 
@@ -24,3 +24,33 @@ l16 b-aga b-8e8 agfga8f8 l8 ge-dc d4fa << c4>a-4b-4g4 c4>l16fga-fg4e4;
 [fedc>b-b<c2 b-agfgfec] 
 b-2f2e-4d4g4f4 a-4e-4d4g4 a-4<d-4c4>b- ;
 ```
+
+# 使い方
+
+SiONDriver.create()したあとに、add_childし、play()でコンパイル＆再生。stop()で止める。volume(0～1)でマスター音量指定
+
+```
+extends Control
+var driver:SiONDriver = null
+
+func _ready():
+	driver = SiONDriver.create()
+	add_child(driver)
+	driver.volume = 0.25
+
+
+func _on_play_button_pressed() -> void:
+	if driver == null:
+		return
+	driver.play($VBoxContainer/TextEdit.text)
+
+
+func _on_stop_button_pressed() -> void:
+	driver.stop()
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	driver.volume = 0.5 * (value/100)
+```
+
+
