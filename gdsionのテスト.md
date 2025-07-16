@@ -7,7 +7,7 @@ https://keim.github.io/SiON/mmlref/sion_mml_reference.html
 
 MMLサンプル
 ```
-// Final Fantsy opening
+// Final Fantasy opening
 t76 
 // tr1 main melody
 %1 $ @2 v12 o6 l8 q6 @lfo10 ma0,10,10,30
